@@ -271,6 +271,19 @@ h2 em { font-size: 1.1em; }
 .work figcaption small { opacity: .8; font-size: .78rem; }
 .work:hover { transform: translateY(-5px); box-shadow: 0 24px 50px -16px rgba(16,76,150,.38), inset 0 1px 0 rgba(255,255,255,.8); }
 .work:hover figcaption, .work:focus-visible figcaption { opacity: 1; transform: none; }
+.work-row[hidden] { display: none !important; }
+.work-row.poster-extra.is-revealed { animation: rowIn .6s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes rowIn { from { opacity: 0; transform: translateY(16px); } }
+.show-more-wrap { display: flex; justify-content: center; margin-top: 1.6rem; }
+.show-more {
+  display: inline-flex; align-items: center; gap: .6rem; padding: .85rem 1.6rem; border-radius: 999px;
+  font-weight: 700; font-size: .98rem; color: var(--ink);
+  background: rgba(255,255,255,.7); border: 1px solid rgba(255,255,255,.95);
+  box-shadow: 0 10px 24px -12px rgba(16,76,150,.35); transition: background .2s, transform .2s, box-shadow .2s;
+}
+.show-more:hover { background: #fff; transform: translateY(-2px); box-shadow: 0 14px 28px -12px rgba(16,76,150,.45); }
+.show-more .chev { display: inline-block; transition: transform .3s; color: var(--blue); }
+.show-more[aria-expanded="true"] .chev { transform: rotate(180deg); }
 .visit {
   position: absolute; top: 1rem; right: 1rem; z-index: 3; display: inline-flex; align-items: center; gap: .4rem;
   padding: .55rem 1rem; border-radius: 999px; font-weight: 700; font-size: .88rem; color: #fff;

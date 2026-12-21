@@ -114,7 +114,7 @@ function openLb(i) {
 function closeLb() { lbVid.pause(); lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; }
 works.forEach(w => {
   w.tabIndex = 0;
-  const open = () => { group = [...w.closest('.work-cat').querySelectorAll('.work')]; openLb(group.indexOf(w)); };
+  const open = () => { group = [...w.closest('.work-cat').querySelectorAll('.work')].filter(x => !x.closest('[hidden]')); openLb(group.indexOf(w)); };
   w.addEventListener('click', e => { if (!e.target.closest('.visit')) open(); });
   w.addEventListener('keydown', e => { if (e.key === 'Enter') open(); });
 });
@@ -162,3 +162,16 @@ if (visual && matchMedia('(pointer: fine)').matches && !matchMedia('(prefers-red
   }), { rootMargin: '200px 0px', threshold: 0.15 });
   vids.forEach(v => io.observe(v));
 })();
+
+// "Show all" toggle for curated galleries
+document.querySelectorAll('.show-more').forEach(btn => {
+  const gallery = document.getElementById(btn.getAttribute('aria-controls'));
+  const extras = [...gallery.querySelectorAll('.poster-extra')];
+  btn.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') !== 'true';
+    extras.forEach(r => { r.hidden = !open; r.classList.toggle('is-revealed', open); });
+    btn.setAttribute('aria-expanded', String(open));
+    btn.firstChild.textContent = (open ? btn.dataset.less : btn.dataset.more) + ' ';
+    if (!open) gallery.closest('.work-cat').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
