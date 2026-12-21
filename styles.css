@@ -260,6 +260,7 @@ h2 em { font-size: 1.1em; }
   cursor: zoom-in; transition: transform .35s ease, box-shadow .35s ease;
 }
 .work img { width: 100%; height: auto; aspect-ratio: var(--ar); border-radius: 14px; background: rgba(255,255,255,.5); }
+.site-link { display: block; cursor: pointer; border-radius: 14px; }
 .work video { display: block; width: 100%; height: auto; aspect-ratio: var(--ar); object-fit: cover; border-radius: 14px; background: rgba(255,255,255,.5); }
 .work figcaption {
   position: absolute; left: .45rem; right: .45rem; bottom: .45rem; padding: 2.2rem .9rem .8rem;

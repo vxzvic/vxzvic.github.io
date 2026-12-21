@@ -113,8 +113,9 @@ function openLb(i) {
 }
 function closeLb() { lbVid.pause(); lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; }
 works.forEach(w => {
+  if (w.classList.contains('has-video')) return; // website previews link straight to the live site
   w.tabIndex = 0;
-  const open = () => { group = [...w.closest('.work-cat').querySelectorAll('.work')].filter(x => !x.closest('[hidden]')); openLb(group.indexOf(w)); };
+  const open = () => { group = [...w.closest('.work-cat').querySelectorAll('.work')].filter(x => !x.closest('[hidden]') && !x.classList.contains('has-video')); openLb(group.indexOf(w)); };
   w.addEventListener('click', e => { if (!e.target.closest('.visit')) open(); });
   w.addEventListener('keydown', e => { if (e.key === 'Enter') open(); });
 });
@@ -149,18 +150,30 @@ if (visual && matchMedia('(pointer: fine)').matches && !matchMedia('(prefers-red
   }, { passive: true });
 }
 
-// Website videos: load and play only while on screen; respect reduced motion
+// Website previews: still until hovered, then scroll through the site.
+// Touch screens and reduced-motion users see the still preview; tapping opens the site.
 (() => {
   const vids = document.querySelectorAll('video.site-video');
-  if (!vids.length) return;
+  const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const load = v => { if (!v.getAttribute('src')) { v.src = v.dataset.src; } };
-  if (reduce || !('IntersectionObserver' in window)) { if (!reduce) vids.forEach(v => { load(v); v.play().catch(() => {}); }); return; }
-  const io = new IntersectionObserver(entries => entries.forEach(e => {
-    const v = e.target;
-    if (e.isIntersecting) { load(v); v.play().catch(() => {}); } else { v.pause(); }
-  }), { rootMargin: '200px 0px', threshold: 0.15 });
-  vids.forEach(v => io.observe(v));
+  if (!vids.length || !canHover || reduce) return;
+  const load = v => { if (!v.getAttribute('src')) { v.preload = 'auto'; v.src = v.dataset.src; } };
+  // Fetch each video shortly before it scrolls into view so hover starts instantly
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => entries.forEach(e => {
+      if (e.isIntersecting) { load(e.target); io.unobserve(e.target); }
+    }), { rootMargin: '400px 0px' });
+    vids.forEach(v => io.observe(v));
+  }
+  vids.forEach(v => {
+    const card = v.closest('.work');
+    const start = () => { load(v); v.play().catch(() => {}); };
+    const stop = () => { v.pause(); try { v.currentTime = 0; } catch (_) {} };
+    card.addEventListener('mouseenter', start);
+    card.addEventListener('mouseleave', stop);
+    card.addEventListener('focusin', start);
+    card.addEventListener('focusout', stop);
+  });
 })();
 
 // "Show all" toggle for curated galleries
