@@ -86,7 +86,9 @@ const works = [...document.querySelectorAll('.work')];
 
 // Lightbox
 const lb = document.getElementById('lightbox');
+document.body.appendChild(lb); // keep the viewer above the fixed header
 const lbImg = lb.querySelector('img');
+const lbVid = lb.querySelector('.lb-video');
 const lbCap = lb.querySelector('figcaption');
 let current = 0;
 let group = works;
@@ -94,13 +96,22 @@ const visibleWorks = () => group;
 function openLb(i) {
   const list = visibleWorks();
   current = (i + list.length) % list.length;
-  const w = list[current], img = w.querySelector('img');
-  lbImg.src = img.src; lbImg.alt = img.alt;
+  const w = list[current], img = w.querySelector('img'), vid = w.querySelector('video');
+  if (vid) {
+    lbImg.hidden = true; lbImg.removeAttribute('src');
+    lbVid.hidden = false; lbVid.poster = vid.poster;
+    if (lbVid.getAttribute('src') !== vid.dataset.src) lbVid.src = vid.dataset.src;
+    lbVid.setAttribute('aria-label', vid.getAttribute('aria-label'));
+    lbVid.play().catch(() => {});
+  } else {
+    lbVid.pause(); lbVid.hidden = true; lbVid.removeAttribute('src'); lbVid.load();
+    lbImg.hidden = false; lbImg.src = img.src; lbImg.alt = img.alt;
+  }
   lbCap.innerHTML = `${w.querySelector('b').textContent}<small>${w.querySelector('small').textContent}</small>`;
   lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
 }
-function closeLb() { lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; }
+function closeLb() { lbVid.pause(); lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; }
 works.forEach(w => {
   w.tabIndex = 0;
   const open = () => { group = [...w.closest('.work-cat').querySelectorAll('.work')]; openLb(group.indexOf(w)); };
@@ -137,3 +148,17 @@ if (visual && matchMedia('(pointer: fine)').matches && !matchMedia('(prefers-red
     frame.style.transform = `perspective(900px) rotateY(${x * 0.6}deg) rotateX(${-y * 0.6}deg)`;
   }, { passive: true });
 }
+
+// Website videos: load and play only while on screen; respect reduced motion
+(() => {
+  const vids = document.querySelectorAll('video.site-video');
+  if (!vids.length) return;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const load = v => { if (!v.getAttribute('src')) { v.src = v.dataset.src; } };
+  if (reduce || !('IntersectionObserver' in window)) { if (!reduce) vids.forEach(v => { load(v); v.play().catch(() => {}); }); return; }
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    const v = e.target;
+    if (e.isIntersecting) { load(v); v.play().catch(() => {}); } else { v.pause(); }
+  }), { rootMargin: '200px 0px', threshold: 0.15 });
+  vids.forEach(v => io.observe(v));
+})();
