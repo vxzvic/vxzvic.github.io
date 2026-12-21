@@ -104,7 +104,7 @@ function closeLb() { lb.classList.remove('open'); lb.setAttribute('aria-hidden',
 works.forEach(w => {
   w.tabIndex = 0;
   const open = () => { group = [...w.closest('.work-cat').querySelectorAll('.work')]; openLb(group.indexOf(w)); };
-  w.addEventListener('click', open);
+  w.addEventListener('click', e => { if (!e.target.closest('.visit')) open(); });
   w.addEventListener('keydown', e => { if (e.key === 'Enter') open(); });
 });
 lb.querySelector('.lb-close').addEventListener('click', closeLb);
