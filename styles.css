@@ -437,27 +437,29 @@ h2 em { font-size: 1.1em; }
 }
 @media (max-width: 600px) {
   .hero { padding-top: 100px; }
-  .float-card b { font-size: .74rem; }
   .about-cards, .cert-grid, .skills-grid { grid-template-columns: 1fr; }
 
   .skill:last-child { grid-column: auto; }
   .hero-stats { gap: 1.2rem; flex-wrap: wrap; }
   .hero-stats b { font-size: 2rem; }
 
-  .float-card small { font-size: .58rem; }
-  .fc-icon { width: 28px; height: 28px; border-radius: 9px; font-size: .8rem; }
-  .float-card { padding: .5rem .8rem .5rem .5rem; }
-  .float-card b { font-size: .8rem; }
   .t-item { flex-direction: column; }
   .section { padding-top: 5rem; }
   .contact { padding: 3.5rem 1.4rem; }
 }
 @media (max-width: 920px) {
-  .hero-visual { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; place-items: stretch; max-width: 420px; }
-  .hero-visual .portrait { grid-column: 1 / -1; max-width: 340px; justify-self: center; }
-  .halo, .orb { width: 80%; left: 10%; }
-  .float-card { position: static; animation: none; padding: .55rem .6rem; gap: .5rem; }
-  .float-card b { white-space: normal; line-height: 1.2; }
+  /* Mobile/tablet hero: cards float around the portrait, like desktop */
+  .hero-visual { display: grid; place-items: end center; max-width: 420px; min-height: 0; }
+  .hero-visual .portrait { max-width: 360px; }
+  .halo, .orb { width: 84%; left: 8%; }
+  .float-card { position: absolute; padding: .4rem .65rem .4rem .4rem; gap: .45rem; border-radius: 14px; }
+  .float-card small { font-size: .52rem; letter-spacing: .05em; }
+  .float-card b { font-size: .72rem; white-space: nowrap; line-height: 1.25; }
+  .fc-icon { width: 24px; height: 24px; border-radius: 8px; font-size: .7rem; }
+  .fc-1 { top: 3%; left: -1%; right: auto; bottom: auto; }
+  .fc-2 { top: 50%; right: -1%; left: auto; bottom: auto; }
+  .fc-3 { top: 66%; left: -1%; right: auto; bottom: auto; }
+  .fc-4 { bottom: 4%; right: -1%; left: auto; top: auto; }
 }
 @media (max-width: 920px) {
   .cat-head { grid-template-columns: auto 1fr; }
