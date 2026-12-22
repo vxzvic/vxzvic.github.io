@@ -260,6 +260,13 @@ h2 em { font-size: 1.1em; }
   cursor: zoom-in; transition: transform .35s ease, box-shadow .35s ease;
 }
 .work img { width: 100%; height: auto; aspect-ratio: var(--ar); border-radius: 14px; background: rgba(255,255,255,.5); }
+/* Video editing reels: always-visible caption, native controls */
+.reel { cursor: default; }
+.reel .reel-video { background: #0b2340; }
+.reel .reel-cap { position: static; opacity: 1; transform: none; background: none; color: var(--ink); padding: .8rem .4rem .3rem; display: grid; gap: .1rem; }
+.reel .reel-cap b { font-size: 1.02rem; }
+.reel .reel-cap small { color: var(--ink-soft); font-size: .82rem; }
+.reel:hover { transform: none; }
 .site-link { display: block; cursor: pointer; border-radius: 14px; }
 .work video { display: block; width: 100%; height: auto; aspect-ratio: var(--ar); object-fit: cover; border-radius: 14px; background: rgba(255,255,255,.5); }
 .work figcaption {
@@ -480,7 +487,8 @@ h2 em { font-size: 1.1em; }
   .work img { aspect-ratio: auto; border-radius: 10px; }
   .work video { border-radius: 10px; }
   .work figcaption { display: none; }
-  #work-uiux .cat-gallery { grid-template-columns: 1fr; }
+  #work-uiux .cat-gallery, #work-video .cat-gallery { grid-template-columns: 1fr; }
+  .reel .reel-cap { display: grid; }
   .visit { top: .7rem; right: .7rem; padding: .45rem .85rem; font-size: .8rem; }
 }
 @media (max-width: 600px) {

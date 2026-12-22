@@ -188,3 +188,10 @@ document.querySelectorAll('.show-more').forEach(btn => {
     if (!open) gallery.closest('.work-cat').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 });
+
+// Video editing reels: only one plays at a time
+document.querySelectorAll('video.reel-video').forEach(v => {
+  v.addEventListener('play', () => {
+    document.querySelectorAll('video.reel-video').forEach(o => { if (o !== v) o.pause(); });
+  });
+});
