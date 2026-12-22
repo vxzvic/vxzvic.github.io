@@ -195,3 +195,15 @@ document.querySelectorAll('video.reel-video').forEach(v => {
     document.querySelectorAll('video.reel-video').forEach(o => { if (o !== v) o.pause(); });
   });
 });
+
+// Experience cards: bullet details hidden until "Show more"
+document.querySelectorAll('.t-more').forEach(btn => {
+  const list = document.getElementById(btn.getAttribute('aria-controls'));
+  btn.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') !== 'true';
+    list.hidden = !open;
+    list.classList.toggle('is-open', open);
+    btn.setAttribute('aria-expanded', String(open));
+    btn.firstChild.textContent = open ? 'Show less ' : 'Show more ';
+  });
+});
