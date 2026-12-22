@@ -112,10 +112,11 @@ function openLb(i) {
     lbImg.hidden = false; lbImg.src = img.src; lbImg.alt = img.alt;
   }
   lbCap.innerHTML = `${w.querySelector('b').textContent}<small>${w.querySelector('small').textContent}</small>`;
+  lb.classList.remove('single');
   lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
 }
-function closeLb() { lbVid.pause(); lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; }
+function closeLb() { lb.classList.remove('single'); lbVid.pause(); lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; }
 works.forEach(w => {
   if (w.classList.contains('has-video')) return; // website previews link straight to the live site
   w.tabIndex = 0;
@@ -130,6 +131,7 @@ lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
 document.addEventListener('keydown', e => {
   if (!lb.classList.contains('open')) return;
   if (e.key === 'Escape') closeLb();
+  if (lb.classList.contains('single')) { if (e.key === 'Escape') closeLb(); return; }
   if (e.key === 'ArrowLeft') openLb(current - 1);
   if (e.key === 'ArrowRight') openLb(current + 1);
 });
@@ -210,4 +212,17 @@ document.querySelectorAll('.t-more').forEach(btn => {
     btn.setAttribute('aria-expanded', String(open));
     btn.firstChild.textContent = open ? 'Show less ' : 'Show more ';
   });
+});
+
+// Certificates: open the certificate image in the viewer
+document.querySelectorAll('.cert.has-cert').forEach(card => {
+  const show = () => {
+    lbVid.pause(); lbVid.hidden = true; lbVid.removeAttribute('src');
+    lbImg.hidden = false; lbImg.src = card.dataset.cert; lbImg.alt = card.dataset.title + ' certificate';
+    lbCap.innerHTML = `${card.dataset.title}<small>${card.dataset.meta}</small>`;
+    lb.classList.add('open', 'single'); lb.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  };
+  card.addEventListener('click', show);
+  card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(); } });
 });
