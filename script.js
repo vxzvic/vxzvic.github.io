@@ -53,10 +53,14 @@ const counters = document.querySelectorAll('[data-count]');
 const countIO = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (!entry.isIntersecting) return;
-    const el = entry.target, target = +el.dataset.count;
-    let n = 0;
-    const tick = () => { n++; el.textContent = n; if (n < target) setTimeout(tick, 220); };
-    tick();
+    const el = entry.target, target = +el.dataset.count, suffix = el.dataset.suffix || '';
+    const dur = 1200, t0 = performance.now();
+    const tick = now => {
+      const p = Math.min(1, (now - t0) / dur), eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(target * eased) + (p === 1 ? suffix : '');
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
     countIO.unobserve(el);
   });
 });
