@@ -506,6 +506,7 @@ h2 em { font-size: 1.1em; }
   .work video { border-radius: 10px; }
   .work figcaption { display: none; }
   #work-uiux .cat-gallery, #work-video .cat-gallery { grid-template-columns: 1fr; }
+  .reel--tall { width: 72%; justify-self: center; margin-inline: auto; }
   .reel .reel-cap { display: grid; }
   .visit { top: .7rem; right: .7rem; padding: .45rem .85rem; font-size: .8rem; }
 }
