@@ -391,6 +391,7 @@ h2 em { font-size: 1.1em; }
 /* Skills */
 .skills-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.2rem; }
 .skill { grid-column: span 2; padding: 1.8rem; border-radius: var(--radius); }
+.skill:nth-child(4) { grid-column: 2 / span 2; } /* centre the last row of 5 cards */
 .s-ico { width: 56px; height: 56px; border-radius: 18px; display: grid; place-items: center; font-size: 1.6rem; background: linear-gradient(135deg, rgba(255,255,255,.95), rgba(185,224,255,.8)); box-shadow: inset 0 1px 0 #fff, 0 6px 16px -6px rgba(16,76,150,.3); }
 .skill h3 { font-size: 1.2rem; margin: 1.1rem 0 .35rem; letter-spacing: -.01em; }
 .skill p { color: var(--ink-soft); font-size: .95rem; }
@@ -449,11 +450,13 @@ h2 em { font-size: 1.1em; }
   .hero-visual { order: -1; width: 100%; max-width: 420px; margin-inline: auto; min-height: 0; }
   .sticky { position: static; }
   .skills-grid { grid-template-columns: 1fr 1fr; }
-  .skill { grid-column: auto; }
+  .skill, .skill:nth-child(4) { grid-column: auto; }
+  .skill:last-child { grid-column: span 2; }
 }
 @media (max-width: 600px) {
   .hero { padding-top: 100px; }
   .about-cards, .cert-grid, .skills-grid { grid-template-columns: 1fr; }
+  .skill:last-child { grid-column: auto; }
 
   .hero-stats { gap: 1.2rem; flex-wrap: wrap; }
   .hero-stats b { font-size: 2rem; }
