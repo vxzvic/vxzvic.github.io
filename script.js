@@ -223,6 +223,6 @@ document.querySelectorAll('.cert.has-cert').forEach(card => {
     lb.classList.add('open', 'single'); lb.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
   };
-  card.addEventListener('click', show);
-  card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(); } });
+  card.addEventListener('click', e => { if (!e.target.closest('.cert-verify')) show(); });
+  card.addEventListener('keydown', e => { if (e.target !== card) return; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(); } });
 });

@@ -405,6 +405,10 @@ h2 em { font-size: 1.1em; }
 .tool-logo--full img { width: 26px; height: 26px; }
 .cert.has-cert { cursor: zoom-in; }
 .cert-view { display: inline-block; margin-top: .8rem; font-size: .85rem; font-weight: 700; color: var(--blue); }
+.cert-links { display: flex; flex-wrap: wrap; gap: .3rem 1rem; margin-top: .8rem; }
+.cert-links .cert-view { margin-top: 0; }
+.cert-verify { font-size: .85rem; font-weight: 700; color: var(--ink-soft); cursor: pointer; }
+.cert-verify:hover { color: var(--blue); text-decoration: underline; }
 .cert.has-cert:hover .cert-view { text-decoration: underline; }
 .lightbox.single .lb-prev, .lightbox.single .lb-next { display: none; }
 .contact-meta { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem .8rem; margin-top: 1.1rem; }
