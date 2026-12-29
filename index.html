@@ -351,18 +351,22 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
 .swipe{display:none}
 /* phone layout */
 @media(max-width:760px){
- .hero .script.top{white-space:nowrap;font-size:clamp(30px,9.4vw,46px);top:96px}
- .hero .word{top:31%;font-size:clamp(70px,22vw,120px)}
- .tool{width:54px}
- .t1{left:5%;top:41%}.t3{right:5%;top:41%}.t2{left:5%;top:60%}.t4{right:5%;top:60%}
- .hero .me{width:min(360px,86vw)}
- .hero .cta{bottom:22px}
+ .hero{min-height:560px;height:100svh;max-height:860px;padding-top:0}
+ .hero .script.top{white-space:nowrap;font-size:clamp(28px,8.6vw,42px);top:max(84px,12.5%)}
+ .hero .word{top:max(170px,25%);font-size:clamp(68px,21.5vw,116px)}
+ .tool{width:48px;top:max(232px,37%)!important;right:auto!important}
+ .tool .ic{border-radius:28%;font-size:19px}
+ .t1{left:calc(50% - 117px)!important}.t2{left:calc(50% - 55px)!important}.t3{left:calc(50% + 7px)!important}.t4{left:calc(50% + 69px)!important}
+ .hero .me{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:auto;height:calc(100% - max(296px,45%));max-width:none;margin:0}
+ .hero .cta{bottom:max(18px,env(safe-area-inset-bottom));gap:.5rem}
+ .hero .cta .btn{padding:.8rem 1.2rem;font-size:15px}
 }
 @media(max-width:700px){
  #services{display:flex;flex-direction:column}
  .svc-me{position:relative;order:1;right:auto;top:auto;width:190px;margin:6px auto -64px;align-self:center}
  .svc-me .sm-ring{display:block}.svc-me .sm-tag{display:block;left:-38%;top:14%;font-size:24px}
- #services>.svc{order:2;position:relative;z-index:2}
+ #services>.svc{order:2;position:relative;z-index:2;--hw:84%;align-items:stretch}
+ #services>.svc-sw{order:3;text-align:center;margin:4px 0 0}
  .ba-handle span{width:64px;height:64px;font-size:22px}
  .ba-tag{font-size:16px}
 }
@@ -604,7 +608,7 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-tou
   <div class="svc-me rv r" aria-hidden="true"><span class="sm-c"></span><span class="sm-ring"></span><img src="a/victor-camera-cut.webp" alt="" width="466" height="764"><span class="sm-flash"></span><span class="sm-tag">click!</span></div>
   <span class="kick rv">What I do</span>
   <h2 class="big h-l rv l" style="color:var(--blue)">Hire me for</h2>
-  <div class="svc" id="svc"></div>
+  <div class="svc hscroll" id="svc"></div><p class="swipe svc-sw">Swipe for more →</p>
 </section>
 
 <section class="panel blue grain pintro" id="projects">
