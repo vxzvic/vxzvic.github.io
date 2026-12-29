@@ -880,7 +880,7 @@ document.querySelectorAll('.car').forEach(c=>{const t=c.querySelector('.car-trac
 {const dv=[...document.querySelectorAll('.dev-v')];const dio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!lite&&!rm)v.play().catch(()=>{});else v.pause()}),{threshold:.3});dv.forEach(v=>dio.observe(v))}
 {const po=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting&&!e.target.paused)e.target.pause()}),{threshold:.2});document.querySelectorAll('video[controls]').forEach(v=>po.observe(v))}
 {const R=document.getElementById('anRep');if(R){if(lite||rm)R.classList.add('go');else{const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){R.classList.add('go');o.disconnect()}},{threshold:.35});o.observe(R)}}}
-{const f=document.getElementById('cf');if(f){const st=document.getElementById('cfSt'),btn=document.getElementById('cfSend'),TO='victorlacanienta2@gmail.com',$=i=>document.getElementById(i);
+{const f=document.getElementById('cf');if(f){const st=document.getElementById('cfSt'),btn=document.getElementById('cfSend'),TO='victorlacanienta2@gmail.com',KEY='ccbe1fdc-e8ad-4949-96d8-27df4e9f2463',$=i=>document.getElementById(i);
  const say=(t,c,html)=>{st.className='cf-st'+(c?' '+c:'');if(html)st.innerHTML=html;else st.textContent=t};
  const data=()=>{const need=[...f.querySelectorAll('[name=need]:checked')].map(x=>x.value);return {name:$('cfName').value.trim(),email:$('cfEmail').value.trim(),need,when:$('cfWhen').value,msg:$('cfMsg').value.trim()}};
  const body=d=>`Hi Victor,\n\n${d.msg}\n\n— ${d.name}\n${d.email}`+(d.need.length?`\nNeeds: ${d.need.join(', ')}`:'')+(d.when?`\nTimeline: ${d.when}`:'');
@@ -889,9 +889,9 @@ document.querySelectorAll('.car').forEach(c=>{const t=c.querySelector('.car-trac
  f.querySelectorAll('input,textarea').forEach(e=>e.addEventListener('input',()=>{if(e.getAttribute('aria-invalid')==='true')e.setAttribute('aria-invalid','false')}));
  f.addEventListener('submit',async e=>{e.preventDefault();const bad=check();if(bad){say('Please add your name, a valid email and a short message.','err');bad.focus();return}
   if(f._honey.value)return;const d=data();btn.disabled=true;say('Sending…');
-  try{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),9000);
-   const r=await fetch('https://formsubmit.co/ajax/'+TO,{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({name:d.name,email:d.email,needs:d.need.join(', ')||'—',timeline:d.when||'—',message:d.msg,_subject:'Portfolio inquiry from '+d.name,_template:'table',_captcha:'false'})});
-   clearTimeout(tm);const j=await r.json().catch(()=>({}));if(/activat/i.test(j.message||'')){say('Almost there: this form needs a one-time activation. Check victorlacanienta2@gmail.com for an "Activate Form" email from FormSubmit, click it, then send again.','err');return}if(!r.ok||String(j.success)!=='true')throw 0;
+  try{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),15000);
+   const r=await fetch('https://api.web3forms.com/submit',{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:KEY,subject:'Portfolio inquiry from '+d.name,from_name:'vxzvic.github.io',name:d.name,email:d.email,replyto:d.email,needs:d.need.join(', ')||'—',timeline:d.when||'—',message:d.msg})});
+   clearTimeout(tm);const j=await r.json().catch(()=>({}));if(!r.ok||j.success!==true)throw 0;
    say('Thanks, '+d.name.split(' ')[0]+'! Your message reached my inbox. I\'ll get back to you soon.','ok');f.reset();f.querySelectorAll('[aria-invalid]').forEach(x=>x.setAttribute('aria-invalid','false'))}
   catch{const u=gmail(d);say('','err',`Couldn't send from here. <a href="${u}" target="_blank" rel="noopener">Open it in Gmail ↗</a> (already filled in), or <button type="button" class="cf-cp" id="cfCp">copy the message</button> and email ${TO}.`);
    const cp=document.getElementById('cfCp');cp.onclick=async()=>{try{await navigator.clipboard.writeText(`To: ${TO}\n\n`+body(d));cp.textContent='copied ✓'}catch{cp.textContent='copy blocked, select the text above'}}}
