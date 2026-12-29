@@ -313,18 +313,25 @@ nav .btn{min-height:42px;padding:.5rem 1.1rem;font-size:15px}
 @media(max-width:520px){.creds{grid-template-columns:1fr}}
 
 /* contact */
-.contact{display:grid;grid-template-columns:.9fr 1.1fr;align-items:end;min-height:640px;overflow:hidden}
-.contact .ph{align-self:end;position:relative;display:flex;justify-content:center;padding-top:clamp(40px,6vw,72px)}
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;min-height:640px;overflow:hidden}
+.contact .c-l{display:flex;flex-direction:column;min-width:0}
+.contact .c-head{padding:clamp(40px,6vw,72px) 0 0 clamp(20px,5vw,64px);position:relative;z-index:2}
+.contact .c-head .h-xl{font-size:clamp(64px,8.4vw,132px)}
+.contact .c-head .lead{color:#dfe5ff;max-width:30rem}
+.contact .ph{margin-top:auto;position:relative;display:flex;justify-content:center;padding-top:clamp(28px,4vw,48px)}
 .contact .ph-c{position:absolute;left:50%;bottom:0;width:min(440px,90%);aspect-ratio:1;transform:translate(-50%,22%);border-radius:50%;background:var(--orange)}
 .contact .ph img{position:relative;width:min(400px,86%);display:block}
 .contact .hi{position:absolute;top:clamp(40px,8vw,110px);left:clamp(8px,4vw,60px);font-family:Yellowtail,cursive;font-size:clamp(28px,3vw,40px);color:#fff;background:var(--deep);padding:.1rem 1rem .3rem;border-radius:999px;transform:rotate(-8deg);box-shadow:0 12px 24px -10px rgba(0,0,0,.6);z-index:1}
-.contact .txt{padding:clamp(40px,6vw,72px) clamp(20px,5vw,64px) clamp(40px,6vw,72px) 0;text-align:right}
+.contact .txt{align-self:center;padding:clamp(40px,6vw,72px) clamp(20px,5vw,64px) clamp(40px,6vw,72px) clamp(8px,2vw,24px);text-align:right}
+.contact .txt .cf{margin-top:0}
+.contact .txt,.contact .c-head,.contact .ph{position:relative;z-index:2}
+@media(max-width:520px){.contact .mail{font-size:13.5px;padding-left:.8rem;max-width:100%;flex-wrap:wrap;justify-content:center}}
 .contact .h-xl{color:#fff}
 .contact .pills{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:flex-end;margin-top:1.8rem}
 .mail{display:inline-flex;align-items:center;gap:.6rem;font-weight:700;border:2px solid rgba(255,255,255,.55);border-radius:999px;padding:.35rem .35rem .35rem 1.1rem}
 .mail button{border:0;border-radius:999px;background:var(--orange);color:var(--night);font:inherit;font-weight:800;font-size:14px;padding:.55rem 1rem;cursor:pointer;min-height:40px}
 .contact .meta{margin-top:1.4rem;color:#cfd7ff;font-size:15px}
-@media(max-width:860px){.contact .ph img{width:min(320px,78%)}.contact{grid-template-columns:1fr}.contact .txt{text-align:center;padding:48px 20px 0;order:-1}.contact .pills{justify-content:center}}
+@media(max-width:860px){.contact .ph img{width:min(320px,78%)}.contact{grid-template-columns:1fr}.contact .c-l{display:contents}.contact .c-head{order:-2;text-align:center;padding:48px 20px 0}.contact .c-head .lead{margin-inline:auto}.contact .txt{text-align:center;padding:24px 20px 0;order:-1}.contact .pills{justify-content:center}.contact .ph{order:0}}
 footer{color:#8e9ce0;font-size:14px;padding:1.2rem 0 2rem}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
 
@@ -670,11 +677,13 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-tou
 </section>
 
 <section class="panel blue grain contact" id="contact">
-  <div class="ph rv l"><div class="ph-c"></div><img src="a/victor-casual-cut.webp" alt="" width="640" height="905"><span class="hi">Say hi 👋</span></div>
+  <div class="c-l">
+   <div class="c-head"><span class="kick rv" style="color:var(--orange)">Let's connect</span>
+    <h2 class="big h-xl rv l">Let's make it sell</h2>
+    <p class="lead rv" style="margin-top:1rem">Open to full-time remote roles, retainers and one-off projects. Tell me what you're selling and when it needs to go out.</p></div>
+   <div class="ph rv l"><div class="ph-c"></div><img src="a/victor-casual-cut.webp" alt="" width="640" height="905"><span class="hi">Say hi 👋</span></div>
+  </div>
   <div class="txt">
-    <span class="kick rv" style="color:var(--orange)">Let's connect</span>
-    <h2 class="big h-xl rv r">Let's make it sell</h2>
-    <p class="lead rv" style="margin-left:auto;margin-top:1rem">Open to full-time remote roles, retainers and one-off projects. Tell me what you're selling and when it needs to go out.</p>
     <form class="cf rv" id="cf" novalidate>
       <div class="cf-row"><div class="cf-f"><label for="cfName">Your name</label><input id="cfName" name="name" autocomplete="name" required></div>
       <div class="cf-f"><label for="cfEmail">Your email</label><input id="cfEmail" name="email" type="email" autocomplete="email" required></div></div>
