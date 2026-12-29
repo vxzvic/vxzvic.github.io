@@ -374,12 +374,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
 @media(max-width:700px){
  .hscroll{display:grid!important;grid-auto-flow:column;grid-template-columns:none!important;grid-auto-columns:var(--hw,62%);gap:14px!important;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;margin-inline:calc(-1*clamp(20px,5vw,64px));padding:4px clamp(20px,5vw,64px) 14px;scroll-padding-inline:clamp(20px,5vw,64px);scrollbar-width:none}
  .hscroll::-webkit-scrollbar{display:none}
+ .hscroll{overflow-y:hidden!important;overscroll-behavior-y:none}
  .hscroll>*{scroll-snap-align:start}
+ .hscroll>.rv,.hscroll .rv{transform:none!important;translate:none!important}
  .ihr-reels.hscroll{padding-bottom:58px;margin-bottom:12px}
  .ihr-reels.hscroll,.bl-posts.hscroll{touch-action:pan-y}
  .bl-posts.hscroll{--hw:72%}
- .creds.hscroll{--hw:80%}
- .swipe{display:block;font-size:13px;font-weight:700;opacity:.7;margin:-2px 0 10px}
+ .creds.hscroll{--hw:80%;margin-top:.4rem!important}
+ .swipe{display:block;font-size:13px;font-weight:700;opacity:.7;margin:.7rem 0 10px}
 }
 
 .tp-skip{position:fixed;left:50%;bottom:22px;translate:-50% 0;z-index:90;display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(3,11,51,.85);box-shadow:0 10px 30px -10px rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .3s,translate .3s}
